@@ -1,7 +1,7 @@
 # DoraHacks BUIDL — paste-ready submission
 
 **Bounty:** BCH Blaze 2026 — Decentralized Identity ($500 PUSD, sponsored by Paytaca)
-**Status:** proof of concept complete and tested locally; public repository, hosted demo and video are still to be created by the project owner (see [User-only steps](#user-only-steps)).
+**Status:** proof of concept complete and tested locally; public repository, hosted demo and video are still to be created by the project owner (see [User-only steps](#5-user-only-steps)).
 **Prepared:** 13 November 2026.
 
 Replace every `<…>` placeholder before pasting. Do not invent a repository or demo URL that does not exist yet.

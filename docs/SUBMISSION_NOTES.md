@@ -21,6 +21,7 @@
 | `evidence/browser-report.json` | 23/23 passed, no console errors |
 | `evidence/public-relay-report.json` | Published; discovered + verified by npub and address |
 | `evidence/public-relay-publish.json` | Per-relay publish results |
+| `evidence/public-relay-per-relay.log` | Per-relay query for the demo event ID (13 Nov 2026: primal only) |
 | `evidence/public-discovery-by-npub.log` | CLI discovery over public relays, exit 0 |
 | `evidence/public-discovery-by-address.log` | CLI discovery by `#b`, exit 0 |
 | `evidence/public-discovery-by-id.log` | CLI discovery by event ID, exit 0 |
@@ -88,9 +89,12 @@ Notes:
 
 - [x] `node_modules/` ignored; no `node_modules` in the source tree for the repo.
 - [x] No private keys, seed phrases, nsec/WIF, passwords or API keys in the project. Demo private keys are in `/tmp/opencode/identity_poc_private/` (outside the project).
-- [x] `.gitignore` covers `node_modules/`, `.DS_Store`, tarballs, npm logs.
+- [x] `.gitignore` covers `node_modules/`, `.DS_Store`, tarballs, npm logs, and defensive private-key patterns.
 - [x] `fixtures/demo-event.json` contains only the public signed event.
 - [x] `evidence/` contains only public keys/addresses, signed events, logs and screenshots.
+- [x] `git init` + first commit done locally; 72 tracked files, working tree clean. No remote, no push.
+- [x] Fresh-clone check: `git clone` → `npm ci` → `npm test` → `npm run build` passes.
+- [x] Paste-ready BUIDL, two-minute shot list and user-only checklist in `docs/SUBMISSION.md`.
 - [ ] Decide whether to commit `dist/` (currently built) or build in CI/GitHub Pages. Committing it makes the demo one-click; a Pages workflow is cleaner.
 - [ ] Add repository URL to README once created.
 - [ ] Optional: add a `CITATION.cff`, `CONTRIBUTING.md`, issue templates.
