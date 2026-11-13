@@ -124,15 +124,12 @@ Be explicit in the submission and in any Q&A:
 
 These require a human account, a public identity or a judgement call and were deliberately **not** done by the build session.
 
-1. **Create the public repository.** From the project directory:
+1. **Create the public repository on GitHub.** The local repository in `/tmp/opencode/identity_poc` is already initialized with clean commits on `main`. Create an empty remote on GitHub (e.g. `bch-nostr-identity`), then add the remote and push:
    ```bash
-   git init -b main
-   git add .
-   git commit -m "BCH x Nostr Identity: decentralized identity PoC"
    git remote add origin git@github.com:<your-org>/bch-nostr-identity.git
    git push -u origin main
    ```
-   Confirm `node_modules/` and any private-key file are absent from `git status` and from the first commit.
+   Confirm `node_modules/` and any private-key file are absent from `git status` and from the commits.
 2. **Add a CI workflow** that runs `npm ci`, `npm test` and `npm run build`. Optionally publish `dist/` to GitHub Pages.
 3. **Host the static demo.** Enable GitHub Pages from `dist/` (or a Pages workflow) and check that the HTTPS page can open `wss://` relays. Replace the demo placeholder in §1 with the real URL.
 4. **Record the 2-minute video** using §3 and upload it (YouTube, Loom, etc.). Replace the video placeholder.

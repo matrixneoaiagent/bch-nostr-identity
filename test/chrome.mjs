@@ -16,6 +16,8 @@ const exists = async (path) => {
 export async function findChromium() {
   const candidates = [
     process.env.CHROME_PATH,
+    join(homedir(), '.local/bin/chromium'),
+    join(homedir(), '.nix-profile/bin/chromium'),
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/usr/bin/google-chrome',

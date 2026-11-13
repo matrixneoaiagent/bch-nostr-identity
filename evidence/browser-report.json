@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-13T19:22:58.909Z",
-  "relay": "ws://127.0.0.1:43621",
-  "app": "http://127.0.0.1:46879",
+  "generatedAt": "2026-11-13T20:16:07.889Z",
+  "relay": "ws://127.0.0.1:40639",
+  "app": "http://127.0.0.1:33451",
   "alice": {
-    "npub": "npub1arrjj60qsyjnqqqqux2cu39q9mu08w0tlw6jjhx4fpa7ge2nzups0mu3hn",
-    "address": "bitcoincash:qzhlc4z3cnuquc0gxkpvlh022yak9raynqv4nnyf2l",
-    "eventId": "2001b9b08be6fad0baf284945f1e5c4a2bf8f01b196f322feca6459d48ab466f"
+    "npub": "npub1clqjff3q04fctsdcnhvl09anqw9sxv5qdg96l4cqyywlrrjl20kq6g8hf0",
+    "address": "bitcoincash:qpk7z99u6v2fnqf7ry6kg4m3ums8hflrvsmz87gk5z",
+    "eventId": "e2b8a9f0118545f7d21366a20b9fd13d1ed9afff402c636e463e257f9134be89"
   },
   "bob": {
-    "npub": "npub1j6thj2ydv5x6r552479qvp75cadphnusmtwtl3z5mxy4chvtpx2q9h6fdz",
-    "address": "bitcoincash:qra46fqe5zcdhey94lr8s7ed7fzu6hq54yy7z30kep",
-    "eventId": "8edb0d9d12c00a286de4fc1e2e2102e4c25efab9aaa57d5ec668ae6d39953289"
+    "npub": "npub16aez5gs4vvjgcpl6ww06mkezxjlkf0h7lf2eds6vvgdlje393t0qkrd9du",
+    "address": "bitcoincash:qph62ue3z599yws89rl242xxncg7063r554gvjwug8",
+    "eventId": "ab2d0143844394962c2cf6ae639d4efaf555e9431418b6e33cd67335f69bad63"
   },
   "results": [
     {
@@ -21,7 +21,7 @@
     {
       "name": "Alice identity publishes to the local relay",
       "ok": true,
-      "detail": "\n        \n          ws://127.0.0.1:43621\n          accepted · accepted\n        "
+      "detail": "\n        \n          ws://127.0.0.1:40639\n          accepted · accepted\n        "
     },
     {
       "name": "binding preview matches the signed message byte-for-byte",
@@ -86,7 +86,7 @@
     {
       "name": "Bob identity publishes",
       "ok": true,
-      "detail": "\n        \n          ws://127.0.0.1:43621\n          accepted · accepted\n        "
+      "detail": "\n        \n          ws://127.0.0.1:40639\n          accepted · accepted\n        "
     },
     {
       "name": "payee resolves to Bob address",

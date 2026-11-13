@@ -8,6 +8,7 @@ npm-debug.log*
 # patterns are a second line of defence.
 demo-identity.json
 *private*.json
+*private*/
 *.key
 .env
 .env.*
