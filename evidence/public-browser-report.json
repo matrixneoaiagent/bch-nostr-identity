@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-11-13T18:41:46.050Z",
+  "npub": "npub1sqtll80287sc7d78lax3x474v3ywk02rwgl5wjx2wmsx6rkucl9s0er9zr",
+  "address": "bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn",
+  "discoveryByNpub": {
+    "status": "Found 1 candidate(s), 1 cryptographically valid · query type: npub",
+    "badge": "✓ verified",
+    "name": "BCH × Nostr Demo"
+  },
+  "verification": {
+    "badge": "✓ valid identity",
+    "checks": 20
+  },
+  "discoveryByAddress": {
+    "status": "Found 1 candidate(s), 1 cryptographically valid · query type: address",
+    "badge": "✓ verified"
+  },
+  "consoleErrors": [],
+  "ok": true
+}

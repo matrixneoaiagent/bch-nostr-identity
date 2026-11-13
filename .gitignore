@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.tgz
+npm-debug.log*
+
+# Never commit private key material. Demo keys are written outside this repo
+# (create-demo.mjs refuses to write them inside the project), but these
+# patterns are a second line of defence.
+demo-identity.json
+*private*.json
+*.key
+.env
+.env.*

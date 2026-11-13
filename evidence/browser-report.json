@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-11-13T19:22:58.909Z",
+  "relay": "ws://127.0.0.1:43621",
+  "app": "http://127.0.0.1:46879",
+  "alice": {
+    "npub": "npub1arrjj60qsyjnqqqqux2cu39q9mu08w0tlw6jjhx4fpa7ge2nzups0mu3hn",
+    "address": "bitcoincash:qzhlc4z3cnuquc0gxkpvlh022yak9raynqv4nnyf2l",
+    "eventId": "2001b9b08be6fad0baf284945f1e5c4a2bf8f01b196f322feca6459d48ab466f"
+  },
+  "bob": {
+    "npub": "npub1j6thj2ydv5x6r552479qvp75cadphnusmtwtl3z5mxy4chvtpx2q9h6fdz",
+    "address": "bitcoincash:qra46fqe5zcdhey94lr8s7ed7fzu6hq54yy7z30kep",
+    "eventId": "8edb0d9d12c00a286de4fc1e2e2102e4c25efab9aaa57d5ec668ae6d39953289"
+  },
+  "results": [
+    {
+      "name": "Alice identity self-verifies in the browser",
+      "ok": true,
+      "detail": "20 checks"
+    },
+    {
+      "name": "Alice identity publishes to the local relay",
+      "ok": true,
+      "detail": "\n        \n          ws://127.0.0.1:43621\n          accepted · accepted\n        "
+    },
+    {
+      "name": "binding preview matches the signed message byte-for-byte",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser discovers identity by npub",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "discovered event verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser discovers identity by BCH address",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "verify view shows a valid identity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "verify view lists 20 checks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "holder signs a challenge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "login succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "session is bound to the identity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "replayed challenge is rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keys and identity survive a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Bob identity self-verifies",
+      "ok": true,
+      "detail": "20 checks"
+    },
+    {
+      "name": "Bob identity publishes",
+      "ok": true,
+      "detail": "\n        \n          ws://127.0.0.1:43621\n          accepted · accepted\n        "
+    },
+    {
+      "name": "payee resolves to Bob address",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BIP21 link generated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QR code rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "attestation subject address resolved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "attestation verifies in the browser",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "attestation publishes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tampered event is rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught browser errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}

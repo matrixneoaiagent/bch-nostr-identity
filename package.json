@@ -1,0 +1,44 @@
+{
+  "name": "bch-nostr-identity-poc",
+  "version": "0.1.0",
+  "description": "Self-sovereign identity proof of concept cryptographically binding a Bitcoin Cash wallet key and a Nostr key.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "bitcoin-cash",
+    "bch",
+    "nostr",
+    "decentralized-identity",
+    "self-sovereign-identity",
+    "nip-78",
+    "bip340"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/build-lib.mjs",
+    "build:app": "node scripts/build.mjs",
+    "build:lib": "node scripts/build-lib.mjs",
+    "serve": "node test/serve.mjs --port 8080",
+    "start": "node scripts/build.mjs && node test/serve.mjs --port 8080",
+    "relay": "node test/local-relay.mjs --port 7799",
+    "test": "node test/e2e.mjs",
+    "test:browser": "node scripts/build.mjs && node test/browser.mjs",
+    "test:browser:public": "node test/browser-public.mjs",
+    "test:public": "node test/public-relay.mjs",
+    "demo:create": "node src/cli/create-demo.mjs",
+    "verify": "node src/cli/verify.mjs",
+    "publish": "node src/cli/publish.mjs"
+  },
+  "dependencies": {
+    "@bitauth/libauth": "3.1.0-next.8",
+    "nostr-tools": "2.26.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.0",
+    "ws": "8.23.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

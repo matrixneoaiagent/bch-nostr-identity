@@ -1,0 +1,26 @@
+{
+  "publishedAt": "2026-11-13T18:29:26.036Z",
+  "eventId": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+  "result": {
+    "eventId": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+    "accepted": 1,
+    "total": 3,
+    "results": [
+      {
+        "relay": "wss://relay.damus.io",
+        "ok": false,
+        "message": "connection failure: connection timed out"
+      },
+      {
+        "relay": "wss://nos.lol",
+        "ok": false,
+        "message": "publish timed out"
+      },
+      {
+        "relay": "wss://relay.primal.net",
+        "ok": true,
+        "message": "accepted"
+      }
+    ]
+  }
+}

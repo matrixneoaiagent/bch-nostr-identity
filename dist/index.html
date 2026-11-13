@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' ws: wss:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <title>BCH × Nostr Identity — self-sovereign identity PoC</title>
+    <meta name="description" content="A cryptographic proof of control linking a Bitcoin Cash wallet identity and a Nostr public key, verified without any central authority.">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M13 7 7 13v22l6 6h16l6-6V13l-6-6H13Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="19" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M12 33c1.6-4 4-6 7-6s5.4 2 7 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M31 18h7M31 24h7M31 30h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>BCH <span class="times">×</span> Nostr Identity</h1>
+          <p class="tagline">Self-sovereign identity, signed by two keys you hold.</p>
+        </div>
+      </div>
+      <div class="header-side">
+        <span class="pill pill-muted">BLAZE 2026 · Paytaca bounty</span>
+        <span class="pill pill-live" id="networkPill">MAINNET</span>
+      </div>
+    </header>
+
+    <div class="trust-strip">
+      <span><span class="dot"></span>Keys never leave this browser</span>
+      <span><span class="dot"></span>No server, account or custodian</span>
+      <span><span class="dot"></span>BCH + Nostr signatures, independently verifiable</span>
+    </div>
+
+    <nav class="tabs" aria-label="Workflow">
+      <button class="tab is-active" data-tab="identity" data-testid="tab-identity"><span>01</span> Identity</button>
+      <button class="tab" data-tab="discover" data-testid="tab-discover"><span>02</span> Discover</button>
+      <button class="tab" data-tab="verify" data-testid="tab-verify"><span>03</span> Verify</button>
+      <button class="tab" data-tab="auth" data-testid="tab-auth"><span>04</span> Authenticate</button>
+      <button class="tab" data-tab="pay" data-testid="tab-pay"><span>05</span> Pay &amp; attest</button>
+    </nav>
+
+    <div class="layout">
+      <main id="main">
+        <!-- IDENTITY -->
+        <section class="tab-panel is-active" id="panel-identity" aria-labelledby="tab-identity">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Step 1 · create</span>
+              <h2>Two independent keys, one verifiable identity</h2>
+              <p class="lede">Generate a BCH wallet key and a separate Nostr key. The BCH key signs a binding statement that commits to both public keys — no private key is ever exposed, reused or sent anywhere.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" id="generateBoth" data-testid="generate-both">Generate both keys</button>
+          </div>
+
+          <div class="grid-2 key-grid">
+            <article class="card key-card" id="bchCard">
+              <div class="card-top">
+                <div class="coin-mark bch-mark" aria-hidden="true">₿</div>
+                <div>
+                  <h3>Bitcoin Cash wallet</h3>
+                  <p class="muted">secp256k1 · P2PKH CashAddr</p>
+                </div>
+                <span class="status-dot" id="bchDot"></span>
+              </div>
+              <div class="key-line"><span>Address</span><code id="bchAddress" data-testid="bch-address">Not generated</code></div>
+              <div class="key-line"><span>Public key</span><code id="bchPubkey">—</code></div>
+              <div class="key-line secret-line"><span>WIF</span><code id="bchWif">—</code><button class="link-btn" data-reveal="bchWif" type="button">reveal</button><button class="link-btn" data-copy="bchWif" type="button">copy</button></div>
+              <div class="card-actions">
+                <button class="btn" id="genBch" data-testid="bch-generate">Generate</button>
+                <button class="btn btn-quiet" data-toggle="bchImport" type="button">Import WIF</button>
+              </div>
+              <div class="import-row is-hidden" id="bchImport">
+                <input id="bchWifInput" type="password" autocomplete="off" spellcheck="false" placeholder="L… / K… (mainnet WIF)">
+                <button class="btn btn-small" id="importBch" data-testid="bch-import">Import</button>
+              </div>
+              <p class="fineprint">P2PKH address derived locally from the key. No network request.</p>
+            </article>
+
+            <article class="card key-card" id="nostrCard">
+              <div class="card-top">
+                <div class="coin-mark nostr-mark" aria-hidden="true">◉</div>
+                <div>
+                  <h3>Nostr identity</h3>
+                  <p class="muted">BIP-340 Schnorr · x-only pubkey</p>
+                </div>
+                <span class="status-dot" id="nostrDot"></span>
+              </div>
+              <div class="key-line"><span>npub</span><code id="nostrNpub" data-testid="nostr-npub">Not generated</code></div>
+              <div class="key-line"><span>Public key</span><code id="nostrPubkey">—</code></div>
+              <div class="key-line secret-line"><span>nsec</span><code id="nostrNsec">—</code><button class="link-btn" data-reveal="nostrNsec" type="button">reveal</button><button class="link-btn" data-copy="nostrNsec" type="button">copy</button></div>
+              <div class="card-actions">
+                <button class="btn" id="genNostr" data-testid="nostr-generate">Generate</button>
+                <button class="btn btn-quiet" data-toggle="nostrImport" type="button">Import nsec</button>
+              </div>
+              <div class="import-row is-hidden" id="nostrImport">
+                <input id="nostrNsecInput" type="password" autocomplete="off" spellcheck="false" placeholder="nsec1… or 64-char hex">
+                <button class="btn btn-small" id="importNostr" data-testid="nostr-import">Import</button>
+              </div>
+              <p class="fineprint">Independent key material. Using the same key for both is rejected by the verifier.</p>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="eyebrow">Step 2 · bind</span>
+                <h3>Binding statement</h3>
+              </div>
+              <span class="badge badge-neutral" id="bindingStatus">Waiting for keys</span>
+            </div>
+            <p class="muted">The exact text below is hashed with the standard BCH “Bitcoin Signed Message” prefix and signed by the BCH key. The resulting event is then signed by the Nostr key. Changing one character invalidates both proofs.</p>
+            <pre class="code-block binding-preview" id="bindingPreview" data-testid="binding-preview">Generate or import both keys to preview the binding statement.</pre>
+            <div class="form-grid">
+              <label class="field">
+                <span>Display name <em>optional</em></span>
+                <input id="displayName" maxlength="64" autocomplete="off" placeholder="e.g. Alice">
+              </label>
+              <label class="field">
+                <span>BCH network</span>
+                <select id="networkSelect">
+                  <option value="mainnet">BCH mainnet</option>
+                  <option value="testnet">BCH testnet</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>About <em>optional</em></span>
+              <input id="about" maxlength="280" autocomplete="off" placeholder="One line about this identity">
+            </label>
+            <div class="actions">
+              <button class="btn btn-primary" id="createIdentity" data-testid="create-identity" disabled>Create signed identity</button>
+              <span class="hint" id="createHint">Generate both keys first.</span>
+            </div>
+          </article>
+
+          <article class="card result-card is-hidden" id="identityResult">
+            <div class="card-top">
+              <div>
+                <span class="eyebrow">Identity proof</span>
+                <h3 id="identityResultTitle">Signed and self-verified</h3>
+              </div>
+              <span class="badge badge-valid" id="identityValidBadge" data-testid="identity-valid">✓ valid</span>
+            </div>
+            <div class="identity-summary" id="identitySummary"></div>
+            <div class="check-grid" id="identityChecks"></div>
+            <details class="details">
+              <summary>Signed event JSON</summary>
+              <pre class="code-block json-block" id="identityEventJson"></pre>
+            </details>
+            <div class="actions wrap">
+              <button class="btn btn-primary" id="publishIdentity" data-testid="publish-identity">Publish to relays</button>
+              <button class="btn" id="copyIdentityEvent" type="button">Copy event JSON</button>
+              <button class="btn" id="downloadIdentityEvent" type="button">Download .json</button>
+            </div>
+            <div class="relay-results" id="publishResults"></div>
+          </article>
+
+          <article class="card explainer">
+            <h3>Why this is not just an address in a profile</h3>
+            <div class="explain-grid">
+              <div><span class="num">1</span><h4>Wallet consent</h4><p>A BCH signature proves the key that controls the address approved this exact Nostr pubkey and timestamp.</p></div>
+              <div><span class="num">2</span><h4>Nostr authorship</h4><p>The Nostr event signs the document containing that BCH proof, so a third party cannot republish it under another identity.</p></div>
+              <div><span class="num">3</span><h4>No shared secret</h4><p>Separate keys are generated locally. The verifier explicitly rejects the same underlying key on both sides.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- DISCOVER -->
+        <section class="tab-panel" id="panel-discover" aria-labelledby="tab-discover">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Step 3 · discover</span>
+              <h2>Find an identity on the open network</h2>
+              <p class="lede">Identity documents are ordinary NIP-78 events. Query them by Nostr public key, BCH address or event ID — no index server, API key or proprietary database.</p>
+            </div>
+          </div>
+          <div class="search-row">
+            <input id="discoverQuery" data-testid="discover-query" autocomplete="off" spellcheck="false" placeholder="npub1…, bitcoincash:q…, or event ID">
+            <button class="btn btn-primary" id="discoverButton" data-testid="discover-button">Discover</button>
+          </div>
+          <div class="quick-row">
+            <button class="chip" id="queryMyNpub" type="button">My npub</button>
+            <button class="chip" id="queryMyAddress" type="button">My BCH address</button>
+            <button class="chip" id="queryDemo" type="button">Demo event</button>
+            <span class="hint">Relays are configured in the sidebar.</span>
+          </div>
+          <div class="status-line" id="discoverStatus"></div>
+          <div class="results-list" id="discoverResults" data-testid="discover-results"></div>
+        </section>
+
+        <!-- VERIFY -->
+        <section class="tab-panel" id="panel-verify" aria-labelledby="tab-verify">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Step 4 · verify</span>
+              <h2>Independent verification</h2>
+              <p class="lede">Paste any identity event. Verification needs no server: it recomputes the event ID, checks both signatures, re-derives the BCH address and confirms the keys are distinct.</p>
+            </div>
+            <span class="badge badge-neutral">offline-capable</span>
+          </div>
+          <article class="card">
+            <label class="field">
+              <span>Identity event JSON</span>
+              <textarea id="verifyInput" data-testid="verify-input" rows="10" spellcheck="false" placeholder='{ "kind": 30078, "pubkey": "…", … }'></textarea>
+            </label>
+            <div class="actions wrap">
+              <button class="btn btn-primary" id="verifyButton" data-testid="verify-button">Verify identity</button>
+              <button class="btn" id="loadDemoEvent" data-testid="load-demo-event" type="button">Load demo event</button>
+              <button class="btn btn-quiet" id="clearVerify" type="button">Clear</button>
+            </div>
+          </article>
+          <div id="verifyResult" data-testid="verify-result"></div>
+        </section>
+
+        <!-- AUTH -->
+        <section class="tab-panel" id="panel-auth" aria-labelledby="tab-auth">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Step 5 · authenticate</span>
+              <h2>Log in with proofs, not passwords</h2>
+              <p class="lede">A relying app issues a random challenge. The holder signs it live with both keys. The app verifies those signatures against the already-verified identity and consumes the nonce.</p>
+            </div>
+          </div>
+          <div class="active-banner" id="authActiveBanner">No active identity. Create one, or verify an event and use it for authentication.</div>
+          <div class="grid-2 auth-grid">
+            <article class="card">
+              <div class="card-top"><div><span class="eyebrow">Relying application</span><h3>Verifier</h3></div><span class="badge badge-neutral">serverless demo</span></div>
+              <label class="field"><span>Application domain</span><input id="authDomain" data-testid="auth-domain" value="demo.bch-identity.local" autocomplete="off"></label>
+              <button class="btn" id="generateChallenge" data-testid="auth-generate">Generate challenge</button>
+              <pre class="code-block small-block" id="challengeOut" data-testid="challenge-out">No challenge yet.</pre>
+              <div class="actions"><button class="btn btn-quiet btn-small" id="copyChallenge" type="button">Copy challenge</button></div>
+              <label class="field"><span>Authentication response</span><textarea id="authResponseInput" data-testid="auth-response-input" rows="6" spellcheck="false" placeholder="Paste the response event JSON from the holder"></textarea></label>
+              <button class="btn btn-primary" id="verifyAuth" data-testid="auth-verify">Verify login</button>
+              <div id="authVerifyResult" data-testid="auth-verify-result"></div>
+            </article>
+            <article class="card">
+              <div class="card-top"><div><span class="eyebrow">Identity holder</span><h3>Signer</h3></div><span class="badge badge-neutral" id="holderBadge">no keys</span></div>
+              <label class="field"><span>Challenge from the app</span><textarea id="challengeIn" data-testid="challenge-in" rows="6" spellcheck="false" placeholder="Paste the challenge JSON"></textarea></label>
+              <div class="actions"><button class="btn btn-quiet btn-small" id="useGeneratedChallenge" type="button">Use generated challenge</button></div>
+              <button class="btn btn-primary" id="signChallenge" data-testid="auth-sign">Sign challenge with active identity</button>
+              <pre class="code-block small-block" id="authResponseOut" data-testid="auth-response-out">No response yet.</pre>
+              <div class="actions wrap">
+                <button class="btn btn-quiet btn-small" id="copyAuthResponse" type="button">Copy response</button>
+                <button class="btn btn-small" id="sendToVerifier" type="button">Send to verifier (same tab)</button>
+              </div>
+              <p class="fineprint">The response is not published. It is a direct, single-use message to the app.</p>
+            </article>
+          </div>
+          <article class="card explainer">
+            <h3>What this proves</h3>
+            <div class="explain-grid">
+              <div><span class="num">A</span><h4>Live Nostr key</h4><p>A fresh Schnorr signature over the app's challenge, verifiable against the identity's npub.</p></div>
+              <div><span class="num">B</span><h4>Live wallet key</h4><p>A fresh BCH ECDSA signature over the same challenge, address, event ID and timestamp.</p></div>
+              <div><span class="num">C</span><h4>No replay</h4><p>The nonce is random, short-lived and consumed after use. A captured response cannot be reused.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- PAY & ATTEST -->
+        <section class="tab-panel" id="panel-pay" aria-labelledby="tab-pay">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Stretch · use the identity</span>
+              <h2>Pay and vouch by identity</h2>
+              <p class="lede">Resolve a human-readable identity to a BCH address for payment, and issue signed third-party attestations that travel with the subject across applications.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-top"><div><span class="eyebrow">Identity-based payment</span><h3>Send BCH</h3></div><span class="badge badge-neutral">BIP21</span></div>
+              <div class="search-row compact">
+                <input id="payQuery" data-testid="pay-query" autocomplete="off" placeholder="npub, CashAddr or event ID">
+                <button class="btn" id="resolvePay" data-testid="pay-resolve">Resolve</button>
+              </div>
+              <div class="pay-identity" id="payIdentity">Resolve an identity to get its verified wallet address.</div>
+              <div class="form-grid">
+                <label class="field"><span>Amount <em>BCH</em></span><input id="payAmount" data-testid="pay-amount" inputmode="decimal" placeholder="0.001"></label>
+                <label class="field"><span>Label <em>optional</em></span><input id="payLabel" placeholder="Payment note"></label>
+              </div>
+              <button class="btn btn-primary" id="generatePayment" data-testid="pay-generate" disabled>Generate payment link</button>
+              <div class="qr-wrap"><div id="payQr" class="qr-box"></div><div class="qr-copy"><pre class="code-block small-block" id="payUri">No payment link yet.</pre><a class="btn btn-small is-hidden" id="payLink" href="#" target="_blank" rel="noopener">Open in wallet</a></div></div>
+              <p class="fineprint">BIP21 is understood by Paytaca and other BCH wallets. CashTokens can be added in a production extension.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-top"><div><span class="eyebrow">Verifiable credentials</span><h3>Issue an attestation</h3></div><span class="badge badge-neutral">signed event</span></div>
+              <p class="muted">The active identity acts as issuer. Attestations are published as Nostr events and carry an independent BCH signature, so they remain verifiable without a central registry.</p>
+              <label class="field"><span>Subject npub</span><input id="attestSubject" data-testid="attest-subject" autocomplete="off" placeholder="npub1…"></label>
+              <label class="field"><span>Subject BCH address</span><input id="attestSubjectAddress" data-testid="attest-subject-address" autocomplete="off" placeholder="bitcoincash:q…"></label>
+              <div class="actions"><button class="btn btn-small btn-quiet" id="resolveAttestSubject" type="button">Resolve subject address from npub</button><code class="inline-code" id="attestSubjectResolved">—</code></div>
+              <div class="form-grid">
+                <label class="field"><span>Schema</span><select id="attestSchema"><option value="membership">membership</option><option value="merchant">merchant</option><option value="skill">skill</option><option value="vouch">vouch</option></select></label>
+                <label class="field"><span>Claim</span><input id="attestClaim" data-testid="attest-claim" maxlength="512" placeholder="e.g. Core contributor since 2026"></label>
+              </div>
+              <button class="btn btn-primary" id="createAttestation" data-testid="attest-create">Create signed attestation</button>
+              <div id="attestationResult"></div>
+            </article>
+          </div>
+          <article class="card result-card is-hidden" id="attestationOutput">
+            <div class="card-top"><div><span class="eyebrow">Attestation proof</span><h3 id="attestationTitle">Ready to publish</h3></div><span class="badge badge-valid" id="attestationValid">✓ verified</span></div>
+            <div class="identity-summary" id="attestationSummary"></div>
+            <div class="check-grid" id="attestationChecks"></div>
+            <div class="actions wrap"><button class="btn btn-primary" id="publishAttestation" data-testid="attest-publish">Publish attestation</button><button class="btn" id="copyAttestation" type="button">Copy event JSON</button></div>
+            <div class="relay-results" id="attestationPublishResults"></div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <section class="card side-card">
+          <div class="card-top"><h3>Relays</h3><span class="badge badge-neutral" id="relayCount">0</span></div>
+          <p class="muted small">Used for publication and discovery. Remove relays you do not trust; one honest relay is enough to discover an identity.</p>
+          <div class="relay-list" id="relayList"></div>
+          <div class="relay-add">
+            <input id="relayInput" autocomplete="off" spellcheck="false" placeholder="wss://relay.example">
+            <button class="btn btn-small" id="addRelay" type="button">Add</button>
+          </div>
+        </section>
+
+        <section class="card side-card">
+          <div class="card-top"><h3>Active identity</h3><span class="status-dot" id="activeDot"></span></div>
+          <div id="activeIdentity" class="active-identity">No identity selected.</div>
+          <div class="actions wrap">
+            <button class="btn btn-small btn-quiet" id="clearSession" type="button">Clear browser session</button>
+          </div>
+          <p class="fineprint">Keys are stored unencrypted in this browser profile for the demo. Use a dedicated profile; clear when finished.</p>
+        </section>
+
+        <section class="card side-card log-card">
+          <div class="card-top"><h3>Activity</h3><button class="link-btn" id="clearLog" type="button">clear</button></div>
+          <div class="log" id="log" aria-live="polite"></div>
+        </section>
+
+        <section class="side-note">
+          <strong>Prototype scope</strong>
+          <p>Throwaway demo keys only. No real funds. Verification runs entirely in this tab or in the CLI.</p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div>
+        <strong>BCH × Nostr Identity PoC</strong>
+        <span class="muted"> · protocol v1 · built for the BCH Blaze 2026 “Decentralized Identity” bounty</span>
+      </div>
+      <div class="footer-links">
+        <span>NIP-01 / NIP-78 event</span>
+        <span>BCH signed message</span>
+        <span>BIP-340 Schnorr</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

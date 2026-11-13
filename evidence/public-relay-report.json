@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-11-13T19:23:33.662Z",
+  "eventId": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+  "npub": "npub1sqtll80287sc7d78lax3x474v3ywk02rwgl5wjx2wmsx6rkucl9s0er9zr",
+  "bchAddress": "bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn",
+  "relays": [
+    "wss://relay.damus.io",
+    "wss://nos.lol",
+    "wss://relay.primal.net"
+  ],
+  "publish": {
+    "eventId": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+    "accepted": 1,
+    "total": 3,
+    "results": [
+      {
+        "relay": "wss://relay.damus.io",
+        "ok": false,
+        "message": "connection failure: connection timed out"
+      },
+      {
+        "relay": "wss://nos.lol",
+        "ok": false,
+        "message": "publish timed out"
+      },
+      {
+        "relay": "wss://relay.primal.net",
+        "ok": true,
+        "message": "duplicate: have this event"
+      }
+    ]
+  },
+  "discovery": {
+    "byNpub": {
+      "candidates": [
+        {
+          "eventId": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "relays": [
+        {
+          "relay": "wss://relay.damus.io",
+          "connected": false
+        },
+        {
+          "relay": "wss://nos.lol",
+          "connected": false
+        },
+        {
+          "relay": "wss://relay.primal.net",
+          "connected": false
+        }
+      ]
+    },
+    "byAddress": {
+      "candidates": [
+        {
+          "eventId": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "relays": [
+        {
+          "relay": "wss://relay.damus.io",
+          "connected": false
+        },
+        {
+          "relay": "wss://nos.lol",
+          "connected": false
+        },
+        {
+          "relay": "wss://relay.primal.net",
+          "connected": false
+        }
+      ]
+    }
+  },
+  "ok": true
+}

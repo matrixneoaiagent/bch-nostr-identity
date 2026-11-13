@@ -1,0 +1,34 @@
+{
+  "kind": 30078,
+  "created_at": 1794594558,
+  "tags": [
+    [
+      "d",
+      "bch-identity"
+    ],
+    [
+      "b",
+      "bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn"
+    ],
+    [
+      "bch",
+      "bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn"
+    ],
+    [
+      "bch-pubkey",
+      "02e32808cd7c95f0e272637da9538cca3f94aa4d00fd4a7829221d05d4f7cd064e"
+    ],
+    [
+      "t",
+      "bch-nostr-identity"
+    ],
+    [
+      "client",
+      "bch-nostr-identity-poc"
+    ]
+  ],
+  "content": "{\"type\":\"bch-nostr-identity\",\"version\":1,\"network\":\"mainnet\",\"bchAddress\":\"bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn\",\"bchPublicKey\":\"02e32808cd7c95f0e272637da9538cca3f94aa4d00fd4a7829221d05d4f7cd064e\",\"nostrPublicKey\":\"8017ff9dea3fa18f37c7ff4d1357d56448eb3d43723f4748ca76e06d0edcc7cb\",\"bindingMessage\":\"BCH-Nostr Identity Binding\\nversion: 1\\nnetwork: mainnet\\nbch_address: bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn\\nbch_public_key: 02e32808cd7c95f0e272637da9538cca3f94aa4d00fd4a7829221d05d4f7cd064e\\nnostr_public_key: 8017ff9dea3fa18f37c7ff4d1357d56448eb3d43723f4748ca76e06d0edcc7cb\\ncreated_at: 2026-11-13T18:29:18.000Z\",\"bchSignature\":\"MEQCIF7UpCSOPue8UWABigUs0SnD7ZZNF5APt+XTJ4oKMYrFAiApeg9+Ye8pIrWcmY+niSkXkbMHsvCg1JA44xVdklfnxQ==\",\"bchSignatureAlgorithm\":\"ecdsa-secp256k1-der-base64\",\"bchMessagePrefix\":\"bitcoin-signed-message\",\"createdAt\":1794594558,\"relays\":[\"wss://relay.damus.io\",\"wss://nos.lol\",\"wss://relay.primal.net\"],\"displayName\":\"BCH × Nostr Demo\",\"about\":\"Public test identity for the BCH Blaze 2026 decentralized identity PoC. Throwaway keys; no funds.\"}",
+  "pubkey": "8017ff9dea3fa18f37c7ff4d1357d56448eb3d43723f4748ca76e06d0edcc7cb",
+  "id": "516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
+  "sig": "a8c0cd370a3763039bae1836acafafacb62b848cd038821f5bd8eb82139ed3ff508425739f0edf14144fb19d075fec841e5602eed8356d7f0f956abcfcf67b14"
+}

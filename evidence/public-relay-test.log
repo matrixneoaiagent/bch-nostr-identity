@@ -1,0 +1,16 @@
+
+> bch-nostr-identity-poc@0.1.0 test:public
+> node test/public-relay.mjs
+
+Demo identity: bchnostr:v1:516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2
+Relays: wss://relay.damus.io, wss://nos.lol, wss://relay.primal.net
+
+Publish results:
+  failed   wss://relay.damus.io  connection failure: connection timed out
+  failed   wss://nos.lol  publish timed out
+  accepted wss://relay.primal.net  duplicate: have this event
+
+Discovery by npub: 1 candidate(s), valid=true
+Discovery by address: 1 candidate(s), valid=true
+
+Report: evidence/public-relay-report.json
