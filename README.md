@@ -30,7 +30,7 @@ The user generates two independent keys locally: a BCH secp256k1 key (P2PKH Cash
 - **npub:** `npub1sqtll80287sc7d78lax3x474v3ywk02rwgl5wjx2wmsx6rkucl9s0er9zr`
 - **BCH address:** `bitcoincash:qp4ysq9s2ljclr4tpzzwserqndl0hu2xxvfc2tmasn`
 - **Event ID:** `516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2`
-- Published to `relay.damus.io`, `nos.lol` and `relay.primal.net` on 13 Nov 2026. The private keys are **not** in this repository (they live only in `/tmp/opencode/identity_poc_private/` on the build machine and were never used for funds).
+- Published on 13 Nov 2026. `relay.primal.net` accepted it and served it on re-checks; `relay.damus.io` was intermittent (accepted a duplicate on one run, timed out on others); `nos.lol` timed out and does not serve it. The private keys are **not** in this repository (they live only in `/tmp/opencode/identity_poc_private/` on the build machine and were never used for funds).
 
 ## Quick start
 
