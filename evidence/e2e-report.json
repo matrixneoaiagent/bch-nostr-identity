@@ -1,165 +1,165 @@
 {
-  "generatedAt": "2026-11-13T20:15:15.708Z",
+  "generatedAt": "2026-11-13T20:19:17.246Z",
   "node": "v24.19.0",
-  "relay": "ws://127.0.0.1:35779",
+  "relay": "ws://127.0.0.1:33759",
   "passed": 26,
   "failed": 0,
   "results": [
     {
       "name": "generates distinct BCH and Nostr keys; WIF/nsec round-trip",
       "ok": true,
-      "detail": "bitcoincash:qzte79nc35wekthtj2xtsm586h2sztv6zqjr4xhu2y",
-      "at": "2026-11-13T20:15:14.651Z"
+      "detail": "bitcoincash:qzeca4lwtx64ruugppvnywx28e9fckp5ygga0hdukr",
+      "at": "2026-11-13T20:19:15.701Z"
     },
     {
       "name": "creates and fully verifies Alice identity (20 checks)",
       "ok": true,
-      "detail": "bchnostr:v1:97afc2537c9a8e375add477957784e3232dccc7b1887bd82edcb09b8417c873a",
-      "at": "2026-11-13T20:15:14.677Z"
+      "detail": "bchnostr:v1:a367ff880aa8f7fe96c1c005bd8c29bddaab27ebf78c0e8a3453e3cbbebd1ce7",
+      "at": "2026-11-13T20:19:15.735Z"
     },
     {
       "name": "creates and verifies Bob identity",
       "ok": true,
-      "detail": "npub158hlhnp8j2pfrkhr04ht2ldpnrm25xcynew48y00mdkq5ykytz4s7v5qpn",
-      "at": "2026-11-13T20:15:14.694Z"
+      "detail": "npub19jjllls87u8ep4enk4ktgy3hgh33prv7wff5r26neqqcufcc6ypqprp4qq",
+      "at": "2026-11-13T20:19:15.760Z"
     },
     {
       "name": "verifies event JSON offline and via wrapper object",
       "ok": true,
       "detail": "no network used",
-      "at": "2026-11-13T20:15:14.708Z"
+      "at": "2026-11-13T20:19:15.781Z"
     },
     {
       "name": "rejects a BCH signature tampered after re-signing the Nostr event",
       "ok": true,
       "detail": "event valid, wallet proof invalid",
-      "at": "2026-11-13T20:15:14.715Z"
+      "at": "2026-11-13T20:19:15.790Z"
     },
     {
       "name": "rejects a binding message that no longer round-trips",
       "ok": true,
       "detail": "canonical binding check failed",
-      "at": "2026-11-13T20:15:14.724Z"
+      "at": "2026-11-13T20:19:15.799Z"
     },
     {
       "name": "rejects an address swapped into the document",
       "ok": true,
       "detail": "signature commits to original address",
-      "at": "2026-11-13T20:15:14.730Z"
+      "at": "2026-11-13T20:19:15.805Z"
     },
     {
       "name": "rejects a document copied under a different Nostr key",
       "ok": true,
       "detail": "binding commits to Alice npub",
-      "at": "2026-11-13T20:15:14.741Z"
+      "at": "2026-11-13T20:19:15.819Z"
     },
     {
       "name": "rejects the same private key used for BCH and Nostr",
       "ok": true,
       "detail": "key separation check failed as intended",
-      "at": "2026-11-13T20:15:14.756Z"
+      "at": "2026-11-13T20:19:15.844Z"
     },
     {
       "name": "rejects an expired NIP-40 identity event",
       "ok": true,
       "detail": "expiration tag enforced",
-      "at": "2026-11-13T20:15:14.767Z"
+      "at": "2026-11-13T20:19:15.865Z"
     },
     {
       "name": "publishes Alice and Bob to the local relay",
       "ok": true,
       "detail": "2 events stored",
-      "at": "2026-11-13T20:15:14.809Z"
+      "at": "2026-11-13T20:19:15.944Z"
     },
     {
       "name": "discovers Alice by npub",
       "ok": true,
-      "detail": "bchnostr:v1:97afc2537c9a8e375add477957784e3232dccc7b1887bd82edcb09b8417c873a",
-      "at": "2026-11-13T20:15:14.830Z"
+      "detail": "bchnostr:v1:a367ff880aa8f7fe96c1c005bd8c29bddaab27ebf78c0e8a3453e3cbbebd1ce7",
+      "at": "2026-11-13T20:19:15.973Z"
     },
     {
       "name": "discovers Alice by BCH address using the NIP-01 #b tag",
       "ok": true,
-      "detail": "filter #b=bitcoincash:qzte79nc35wekthtj2xtsm586h2sztv6zqjr4xhu2y",
-      "at": "2026-11-13T20:15:14.854Z"
+      "detail": "filter #b=bitcoincash:qzeca4lwtx64ruugppvnywx28e9fckp5ygga0hdukr",
+      "at": "2026-11-13T20:19:15.999Z"
     },
     {
       "name": "discovers Alice by event ID and bchnostr identity ID",
       "ok": true,
       "detail": "both lookup forms work",
-      "at": "2026-11-13T20:15:14.902Z"
+      "at": "2026-11-13T20:19:16.052Z"
     },
     {
       "name": "replacement: newer identity event supersedes the old one on the relay",
       "ok": true,
-      "detail": "replaced by 03a436046032…",
-      "at": "2026-11-13T20:15:14.944Z"
+      "detail": "replaced by 2cc931da0c40…",
+      "at": "2026-11-13T20:19:16.110Z"
     },
     {
       "name": "challenge-response authentication succeeds",
       "ok": true,
-      "detail": "session 703b675f6ee5…",
-      "at": "2026-11-13T20:15:14.961Z"
+      "detail": "session 4e3b4b2f55c6…",
+      "at": "2026-11-13T20:19:16.138Z"
     },
     {
       "name": "authentication challenge replay is rejected",
       "ok": true,
       "detail": "single-use nonce enforced",
-      "at": "2026-11-13T20:15:14.966Z"
+      "at": "2026-11-13T20:19:16.144Z"
     },
     {
       "name": "authentication fails with a mismatched identity",
       "ok": true,
       "detail": "signer/identity mismatch rejected",
-      "at": "2026-11-13T20:15:14.967Z"
+      "at": "2026-11-13T20:19:16.145Z"
     },
     {
       "name": "authentication fails with an expired challenge",
       "ok": true,
       "detail": "5-minute window enforced",
-      "at": "2026-11-13T20:15:14.983Z"
+      "at": "2026-11-13T20:19:16.170Z"
     },
     {
       "name": "authentication fails when the live BCH proof is tampered",
       "ok": true,
       "detail": "Nostr signature valid, BCH signature rejected",
-      "at": "2026-11-13T20:15:14.987Z"
+      "at": "2026-11-13T20:19:16.178Z"
     },
     {
       "name": "creates, verifies, publishes and discovers an attestation",
       "ok": true,
       "detail": "membership: Core contributor since 2026",
-      "at": "2026-11-13T20:15:15.022Z"
+      "at": "2026-11-13T20:19:16.223Z"
     },
     {
       "name": "rejects an attestation whose claim was changed and re-signed",
       "ok": true,
       "detail": "issuer wallet proof covers the claim",
-      "at": "2026-11-13T20:15:15.027Z"
+      "at": "2026-11-13T20:19:16.231Z"
     },
     {
       "name": "rejects an attestation for the wrong expected subject",
       "ok": true,
       "detail": "subject mismatch detected",
-      "at": "2026-11-13T20:15:15.032Z"
+      "at": "2026-11-13T20:19:16.238Z"
     },
     {
       "name": "builds and parses BIP21 payment links with exact sats",
       "ok": true,
-      "detail": "bitcoincash:qqa4kkhd79sxgqrm65sjjwnhqke7sr5jggkmygw725?amount=0.00123456&label=Coffee%20%26%20cake&message=Thanks",
-      "at": "2026-11-13T20:15:15.033Z"
+      "detail": "bitcoincash:qzs3f2mzdhrvl6p6qftxsrcsl85fyzzwquymsd2wsh?amount=0.00123456&label=Coffee%20%26%20cake&message=Thanks",
+      "at": "2026-11-13T20:19:16.239Z"
     },
     {
       "name": "CLI verifier accepts the demo event and exits 0",
       "ok": true,
       "detail": "bchnostr:v1:516cc72586c6649d9ceadc3647054da38defa6ef6971fd1d578128527ca4eec2",
-      "at": "2026-11-13T20:15:15.361Z"
+      "at": "2026-11-13T20:19:16.764Z"
     },
     {
       "name": "CLI verifier rejects a tampered event and exits 1",
       "ok": true,
       "detail": "exit status 1",
-      "at": "2026-11-13T20:15:15.708Z"
+      "at": "2026-11-13T20:19:17.245Z"
     }
   ]
 }
