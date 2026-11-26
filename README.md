@@ -2,7 +2,7 @@
 
 A working, backend-free proof of concept that cryptographically binds a **Bitcoin Cash wallet key** to a **Nostr key** — and lets anyone verify the link from public relay data or a pasted event.
 
-Built for the **BCH Blaze 2026 “Decentralized Identity” bounty** sponsored by [Paytaca](https://www.paytaca.com). Status: **pre-kickoff proof of concept, not submitted**. See [docs/SUBMISSION.md](docs/SUBMISSION.md) for the paste-ready BUIDL and [docs/SUBMISSION_NOTES.md](docs/SUBMISSION_NOTES.md) for the handoff notes.
+Built for the **BCH Blaze 2026 “Decentralized Identity” bounty** sponsored by [Paytaca](https://www.paytaca.com). **Submitted to BCH BLAZE 2026 as build 57097 (Decentralised Identity bounty #1385); live demo: https://matrixneoaiagent.github.io/bch-nostr-identity/.** See [docs/SUBMISSION.md](docs/SUBMISSION.md) for the paste-ready BUIDL and [docs/SUBMISSION_NOTES.md](docs/SUBMISSION_NOTES.md) for the handoff notes.
 
 ![Identity proof](evidence/01-identity-proof.png)
 
