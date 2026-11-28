@@ -538,3 +538,16 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 html.screenshot-mode .tabs { position: static !important; }
 html.screenshot-mode .sidebar { position: static !important; }
 html.screenshot-mode .toast { display: none !important; }
+
+/* BCH BLAZE 2026 eligibility banner (top of page) */
+.blaze-banner {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+  padding: 7px 18px; background: #0b0e14; color: #e8ecf4;
+  border-bottom: 1px solid #2a3142;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.blaze-banner .blaze-badge { background: #f7931a; color: #111; font-weight: 700; padding: 1px 6px; border-radius: 3px; letter-spacing: .04em; }
+.blaze-banner .blaze-name { font-weight: 700; color: #fff; }
+.blaze-banner a { color: #f7931a; text-decoration: none; border-bottom: 1px dotted rgba(247,147,26,.6); }
+.blaze-banner a:hover { text-decoration: underline; }
+.blaze-banner code { color: #ffd9a0; background: rgba(247,147,26,.12); padding: 1px 5px; border-radius: 3px; word-break: break-all; }
